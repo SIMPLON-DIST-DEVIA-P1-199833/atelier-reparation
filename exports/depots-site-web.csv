@@ -1,0 +1,30 @@
+permanence,reference_adherent,date,paiement,statut,montant
+MEU-2027-01,09960,2026-12-19,chèque,réparé,-8.00
+LAM-2027-01,04350,2026-12-15,carte,réparé,6.50
+LAM-2027-01,09909,2027-01-01,chèque,Réparé ,4.00
+VEL-2027-13,04857,2026-12-06,virement,réparé,6.00
+JOU-2027-01,09883,2026-11-28,carte,réparé,0.00
+COU-2027-01,03234,2026-11-25,virement,réparé,6.00
+COU-2027-01,02557,2026-12-13,espèces,réparé,6.00
+ELE-2027-01,04154,2026-12-13,virement,réparé,
+LAM-2027-01,08003,2027-01-07,chèque,réparé,4.00
+VEL-2027-01,06160,2026-12-08,carte,réparé,23.00
+ORD-2027-01,04340,2026-12-11,carte,en attente,12.00
+MEU-2027-01,04794,2026-12-22,carte,en attente,10.50
+ORD-2027-01,06841,2027-02-30,carte,réparé,12.00
+ELE-2027-01,09981,2026-11-26,chèque,réparé,12.50
+ELE-2027-01,04219,2026-12-26,carte,REPARE,10.00
+ELE-2027-01,09873,2026-12-16,chèque,en attente,10.00
+MEU-2027-01,05815,2026-12-17,carte,en attente,8.00
+JOU-2027-01,06960,2026-12-23,carte,réparé,0.00
+VEL-2027-01,04341,2026-12-29,espèces,en attente,17.50
+ORD-2027-01,00179,2026-12-22, Chèque,réparé,12.00
+MEU-2027-01,02959,2027-01-08,espèces,réparé,8.00
+COU-2027-01,01958,2026-12-14,carte,en attente,6.00
+LAM-2027-01,09856,2026-12-14,chèque,réparé,4.00
+ORD-2027-01,00682,2026-12-15,chèque,en attente,20.00
+VEL-2027-01,09881,2027-01-08,virement,réparé,17.50
+ORD-2027-01,05011,2027-01-03,espèces,réparé,20.00
+ELE-2027-01,07871,2026-12-22,VIREMENT,réparé,18.00
+VEL-2027-01,00492,2026-12-15,carte,réparé,20.00
+MEU-2027-01,02959,2027-01-08,espèces,réparé,8.00

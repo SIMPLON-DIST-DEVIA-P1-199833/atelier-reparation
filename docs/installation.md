@@ -17,7 +17,7 @@ Docker lance PostgreSQL et Adminer, une page web pour écrire tes requêtes.
 
 ## Démarrer la base
 
-Clone le dépôt dans ton dossier personnel WSL avec `git clone`. Depuis le dossier du projet, lance :
+Sur la page GitHub du dépôt, clique sur **Fork** pour créer ta copie. Clone ton fork dans ton dossier personnel WSL avec `git clone`. Depuis le dossier du projet, lance :
 
 ```bash
 docker compose up -d --wait
@@ -41,4 +41,4 @@ Ouvre [Adminer](http://localhost:8080/?pgsql=base&username=atelier&db=atelier) e
 
 ## Travailler dans le navigateur
 
-Si Docker ne démarre pas sur ton poste, ouvre le dépôt sur GitHub, puis **Code → Codespaces → Create codespace**. La base démarre avec l’environnement. Dans l’onglet **Ports**, ouvre l’adresse du port 8080 et connecte-toi avec les valeurs du tableau. Pousse ton travail avant de fermer.
+Si Docker ne démarre pas sur ton poste, ouvre ton fork sur GitHub, puis **Code → Codespaces → Create codespace**. La base démarre avec l’environnement. Dans l’onglet **Ports**, ouvre l’adresse du port 8080 et connecte-toi avec les valeurs du tableau. Pousse ton travail avant de fermer.

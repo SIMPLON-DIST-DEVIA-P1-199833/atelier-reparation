@@ -1,6 +1,8 @@
 # Atelier de réparation : fiabiliser les dépôts
 
-Une association tient des ateliers de réparation à Amiens, Lille et Saint-Quentin, dans huit spécialités, du vélo à la couture. Un adhérent dépose un objet en panne ou abîmé, et un bénévole le répare lors d’une permanence consacrée à cette spécialité. Les dépôts de 2026 sont dans une base PostgreSQL. Ceux des permanences du 9 janvier 2027 arrivent dans deux exports CSV, l’un du site web, l’autre de l’accueil. Le bureau de l’association veut des chiffres fiables par spécialité et par permanence. Tu interroges la base, puis tu y intègres les nouveaux dépôts.
+Une association tient des ateliers de réparation à Amiens, Lille et Saint-Quentin, dans huit spécialités, du vélo à la couture. Un adhérent dépose un objet en panne ou abîmé, et un bénévole le répare lors d’une permanence consacrée à cette spécialité.
+
+Le bureau de l’association prépare son bilan de 2026 et l’organisation de 2027. Il ne connaît pas SQL et te pose [trois questions](#3-répondre-au-bureau-en-sql). Les dépôts de 2026, déjà dans une base PostgreSQL, suffisent pour y répondre. Ceux des permanences du 9 janvier 2027 arrivent dans deux exports CSV, car un adhérent peut s’inscrire sur le site web ou à l’accueil. Tu les nettoies avant de les ajouter à la base, pour que leurs erreurs ne faussent pas les prochains chiffres.
 
 | Fichier | Rôle |
 | --- | --- |
@@ -12,8 +14,8 @@ Une association tient des ateliers de réparation à Amiens, Lille et Saint-Quen
 | Partie | Résultat |
 | --- | --- |
 | [1. Démarrer](#1-démarrer) | La base est ouverte dans Adminer |
-| [2. Interroger la base en SQL](#2-interroger-la-base-en-sql) | Quatre fichiers de requêtes complétés |
-| [3. Répondre au bureau](#3-répondre-au-bureau) | Trois réponses lisibles sans connaître SQL |
+| [2. S’exercer en SQL](#2-sexercer-en-sql) | Quatre fichiers de requêtes complétés |
+| [3. Répondre au bureau en SQL](#3-répondre-au-bureau-en-sql) | Trois réponses lisibles sans connaître SQL |
 | [4. Fiabiliser les dépôts de janvier 2027](#4-fiabiliser-les-dépôts-de-janvier-2027) | Les dépôts valides sont dans la base, les rejets sont expliqués |
 
 ## 1. Démarrer
@@ -25,7 +27,7 @@ Une requête SQL suit toujours le même ordre. Joue à [QueryBlocks](https://que
 - Lis l’objectif avant de placer les blocs : certains ne servent pas.
 - Si le jeu dit que `FROM` manque alors qu’il est présent, cherche une colonne en trop ou une virgule oubliée.
 
-Écris ensuite de mémoire l’ordre de `SELECT`, `FROM`, `WHERE`, `ORDER BY` et `LIMIT`, avec le rôle de chacun. Pour continuer, joue à [SQL Island](https://sql-island.informatik.uni-kl.de/) en français.
+Écris ensuite de mémoire, sur une feuille, l’ordre de `SELECT`, `FROM`, `WHERE`, `ORDER BY` et `LIMIT`, avec le rôle de chacun. Pour continuer, joue à [SQL Island](https://sql-island.informatik.uni-kl.de/) en français.
 
 ### Ouvrir la base
 
@@ -37,7 +39,13 @@ SELECT count(*) FROM depots;
 
 Tu obtiens **176**.
 
-## 2. Interroger la base en SQL
+### Ouvrir ta demande de fusion
+
+Après ton premier push, ouvre sur GitHub une demande de fusion (Pull Request) de la branche `main` de ton fork vers ta branche `rendu/<prenom>` du dépôt d’origine. Le formateur y suit ton travail, et chaque push la met à jour.
+
+## 2. S’exercer en SQL
+
+Tu travailles ici les notions dont tu auras besoin pour répondre au bureau : filtrer, regrouper et relier les tables.
 
 ### Retrouver des informations
 
@@ -54,7 +62,7 @@ L’accueil cherche des permanences et des dépôts précis. Ouvre [`requetes/01
 
 ### Compter et additionner
 
-Le bureau prépare son bilan de 2026. Complète [`requetes/02-agregations.sql`](requetes/02-agregations.sql).
+Un bilan demande des totaux : nombre de dépôts, montants, adhérents. Complète [`requetes/02-agregations.sql`](requetes/02-agregations.sql).
 
 À lire : [Fonctions d’agrégat](https://docs.postgresql.fr/17/tutorial-agg.html), puis [GROUP BY](https://sql.sh/cours/group-by) et [HAVING](https://sql.sh/cours/having) avec d’autres exemples.
 
@@ -80,13 +88,19 @@ Le bilan doit afficher les intitulés des spécialités, qui se trouvent dans un
 
 ### Ajouter et corriger un dépôt
 
-Un adhérent dépose son vélo pour la permanence `VEL-2027-01`. Complète [`requetes/04-modifications.sql`](requetes/04-modifications.sql). Lis en entier les deux messages d’erreur que tu provoques et note la règle qui a bloqué chaque ajout.
+Un adhérent dépose son vélo pour la permanence `VEL-2027-01`. Complète [`requetes/04-modifications.sql`](requetes/04-modifications.sql). Lis en entier les deux messages d’erreur que tu provoques et note en commentaire la règle qui a bloqué chaque ajout : ces règles s’appliqueront aussi aux dépôts des exports.
 
 À lire : [Remplir une table](https://docs.postgresql.fr/17/tutorial-populate.html), [Mises à jour](https://docs.postgresql.fr/17/tutorial-update.html), [Suppressions](https://docs.postgresql.fr/17/tutorial-delete.html) et [Clés étrangères](https://docs.postgresql.fr/17/tutorial-fk.html).
 
-## 3. Répondre au bureau
+## 3. Répondre au bureau en SQL
 
-Complète [`requetes/05-questions-metier.sql`](requetes/05-questions-metier.sql). Sous chaque requête, écris en commentaire une phrase que le bureau peut lire sans connaître SQL.
+| Question du bureau | Pourquoi il la pose |
+| --- | --- |
+| Dans quelles permanences de 2026 le nombre d’objets réparés est-il inférieur à 60 % des places ? | Revoir les permanences qui tournent au ralenti |
+| Quelle spécialité a la plus forte part d’objets irréparables parmi les objets déposés ? | Savoir où manquent des pièces ou des compétences |
+| Quel montant les objets réparés ont-ils rapporté dans chaque spécialité, y compris celles qui n’ont rien rapporté ? | Établir le bilan financier |
+
+Complète [`requetes/05-questions-metier.sql`](requetes/05-questions-metier.sql). Sous chaque requête, écris en commentaire une phrase qui donne la réponse au bureau, chiffres à l’appui. Aucun résultat attendu n’est indiqué : vérifie tes chiffres, par exemple en recomptant une permanence ou une spécialité à la main.
 
 ## 4. Fiabiliser les dépôts de janvier 2027
 
@@ -94,7 +108,11 @@ Les deux fichiers de [`exports/`](exports/) doivent rejoindre la table `depots`,
 
 ### Repérer les anomalies
 
-Compare chaque colonne des exports avec [les valeurs acceptées par la base](docs/base.md). Note dans `docs/anomalies.md` chaque problème, un exemple et ta décision : corriger, rejeter ou demander à l’association.
+Compare chaque colonne des exports avec [les valeurs acceptées par la base](docs/base.md). Crée `docs/anomalies.md` et notes-y chaque problème, un exemple et ta décision :
+
+- **corriger**, seulement si la bonne valeur est certaine ;
+- **demander à l’association**, si elle peut connaître la bonne valeur : le formateur répond en son nom ;
+- **rejeter** la ligne, si le doute reste.
 
 À lire : [`csv.DictReader`](https://docs.python.org/fr/3/library/csv.html#csv.DictReader), dans la documentation de Python.
 
@@ -107,19 +125,33 @@ Ouvre chaque fichier dans l’éditeur avant de coder et repère son séparateur
 
 ### Nettoyer et tester
 
-1. Écris le nettoyage dans `nettoyage.py`, avec une fonction par colonne.
+Dans le terminal, à la racine du projet, installe pytest et psycopg. Dans un codespace, c’est déjà fait.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+1. Écris le nettoyage dans `nettoyage.py`, avec une fonction par colonne : tu pourras la réutiliser sur les prochains exports.
 2. Teste chaque fonction avec pytest, sur une valeur à corriger et sur une valeur déjà juste.
-3. Enregistre les lignes rejetées et leur motif dans `rejets.csv`.
+3. Écarte les doublons : un adhérent ne dépose qu’un objet par permanence, mais le même dépôt peut apparaître deux fois.
+4. Enregistre les lignes rejetées et leur motif dans `rejets.csv`, pour que l’accueil puisse les reprendre.
 
 À lire : [Écrire un premier test](https://docs.pytest.org/en/stable/getting-started.html#create-your-first-test) avec pytest (en anglais) et [Lever des exceptions](https://docs.python.org/fr/3/tutorial/errors.html#tut-raising) en Python.
 
 ### Charger et contrôler
 
-1. Charge les lignes valides dans la base avec psycopg et des requêtes paramétrées.
-2. Contrôle le chargement en SQL. Le nombre de lignes reçues est égal à la somme des lignes chargées, des doublons écartés et des lignes rejetées.
+Les exports et la table `depots` n’ont pas les mêmes colonnes. L’export donne le code de la permanence, par exemple `VEL-2027-01`, alors que `depots` attend son identifiant : retrouve-le dans la table `permanences`. La colonne `date` devient `date_depot`.
+
+1. Écris un script Python qui charge les lignes valides dans la base, avec psycopg et des requêtes paramétrées. Les valeurs de connexion sont dans [le tableau d’installation](docs/installation.md#démarrer-la-base).
+2. Avant de relancer un chargement complet, [reviens à la base de départ](docs/installation.md#arrêter-ou-remettre-à-zéro).
+3. Contrôle le chargement en SQL. Le nombre de lignes reçues est égal à la somme des lignes chargées, des doublons écartés et des lignes rejetées.
 
 À lire : [Utiliser psycopg](https://www.psycopg.org/psycopg3/docs/basic/usage.html) et [Passer des paramètres à une requête](https://www.psycopg.org/psycopg3/docs/basic/params.html), en anglais.
 
 ## Rendre ton travail
 
-Commite à la fin de chaque sous-partie et pousse ton travail. Ouvre une demande de fusion (Pull Request) vers ta branche `rendu/<prenom>`.
+Commite et pousse à la fin de chaque étape : ta demande de fusion se met à jour. Avant la restitution, vérifie qu’elle contient tes requêtes, `docs/anomalies.md`, tes scripts et leurs tests, `rejets.csv`, ainsi que la requête de contrôle et son résultat.
+
+Pendant la restitution (5 min), présente au bureau une de tes réponses et le bilan du chargement : lignes reçues, chargées, écartées et rejetées.

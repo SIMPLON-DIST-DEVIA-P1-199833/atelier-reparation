@@ -13,5 +13,5 @@
 -- 4. Essaie d'ajouter un deuxième dépôt de 00042 à la même permanence. Quelle règle bloque l'ajout ?
 
 
--- 5. Supprime le dépôt de 00042, puis vérifie que la table contient de nouveau 176 lignes.
+-- 5. Ce dépôt était un exercice. Supprime-le, puis vérifie que la table contient de nouveau 176 lignes.
 

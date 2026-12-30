@@ -152,6 +152,9 @@ Les exports et la table `depots` n’ont pas les mêmes colonnes. L’export don
 
 ## Rendre ton travail
 
-Commite et pousse à la fin de chaque étape : ta demande de fusion se met à jour. Avant la restitution, vérifie qu’elle contient tes requêtes, `docs/anomalies.md`, tes scripts et leurs tests, `rejets.csv`, ainsi que la requête de contrôle et son résultat.
+Commite et pousse à la fin de chaque étape : ta demande de fusion se met à jour. Avant l’échange individuel, vérifie qu’elle contient tes requêtes, `docs/anomalies.md`, tes scripts et leurs tests, `rejets.csv`, ainsi que la requête de contrôle et son résultat.
 
-Pendant la restitution (5 min), présente au bureau une de tes réponses et le bilan du chargement : lignes reçues, chargées, écartées et rejetées.
+L’échange individuel dure 10 min :
+
+1. Présente au formateur, dans le rôle du bureau, une de tes réponses et le bilan du chargement : lignes reçues, chargées, écartées et rejetées.
+2. Réponds à ses questions : explique une de tes jointures et le rejet d’une ligne, puis modifie une requête pour répondre à une nouvelle question.
